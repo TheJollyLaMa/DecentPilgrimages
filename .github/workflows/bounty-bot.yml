@@ -31,6 +31,11 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: '22' }
       - run: node payroll/scripts/validatePayrollQueue.js
+      - name: Import shared contributor registrations
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node payroll/scripts/syncSharedContributors.js
       - run: node payroll/scripts/processMergedBounty.js
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
